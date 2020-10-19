@@ -1,0 +1,8 @@
+= Welcome to the demo-coder-artifactory-nginx wiki!
+This project is to speed up the deployment for a customer, who will want to keep all insides his private cloud (even though it's in GCP). Therefore, the RPMs, or other packages will be in the artifactory. The Code Server will be use to collaborate with the customer, and all of that using Terraform. The services are docker containers, therefore, I have nginx, artifactory and code-server. It's all running on my favorite Linux flavor :). 
+
+== Start with updating the variable file 
+Once you update your variable file you can run the terraform plan and you should be able to see the output successfully. Once that's done run the apply. It will autocreate a new network as well. This project is for GCP for now. Eventually, I will port it to Azure. 
+
+== Each topic is in the appropriate file
+So firewall, for the rules, vm for the gcp instance, docker will install docker, jfrog will pull the container, in this case it's not the latest version but a specific one. Code-server will be pulled down as well and will add a few extensions right from the installation. Since the extensions require restart, I have place that into the TF action. 
